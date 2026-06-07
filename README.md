@@ -76,3 +76,32 @@ Therefore, the NMDA excitatory memory depth can be estimated directly from any B
 | Theoretical prediction (2 × 0.362) | 0.724 ✓ |
  
 ---
+## Repository Structure
+ 
+```
+qE-behavioral-validation/
+│
+├── data/
+│   ├── group_results.npz            # Pre-computed q̂_E matrix (50×200) + subject IDs
+│   └── README_data.md               # Data provenance and access instructions
+│
+├── notebooks/
+│   ├── 01_qE_network_means.ipynb    # Compute per-subject network-mean q̂_E
+│   ├── 02_merge_behavioral.ipynb    # Merge with HCP behavioral CSV
+│   ├── 03_partial_correlations.ipynb# Partial r + FDR + specificity analysis
+│   └── 04_figures.ipynb             # Reproduce all publication figures
+│
+├── src/
+│   ├── network_indices.py           # Schaefer-200 → Yeo-7 network parcel indices
+│   ├── partial_corr.py              # Partial correlation (scipy only, no pingouin)
+│   └── power_analysis.py            # Cohen (1988) power and sample size utilities
+│
+├── results/
+│   ├── results_table.csv            # Full correlation table with FDR corrections
+│   └── fig_qE_cognition.pdf         # Publication-ready 6-panel figure
+│
+├── requirements.txt
+└── README.md
+```
+ 
+---
