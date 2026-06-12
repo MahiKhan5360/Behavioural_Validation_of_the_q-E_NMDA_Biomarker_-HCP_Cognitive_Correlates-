@@ -105,3 +105,60 @@ qE-behavioral-validation/
 ```
  
 ---
+## Installation
+ 
+```bash
+# Clone the repository
+git clone https://github.com/MahiKhan5360/qE-behavioral-validation.git
+cd qE-behavioral-validation
+ 
+# Create a virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+ 
+# Install dependencies
+pip install -r requirements.txt
+```
+ 
+**`requirements.txt`**
+ 
+```
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.12
+statsmodels>=0.14
+```
+ 
+> **No pingouin required.** All partial correlations use a pure `scipy`/`numpy` residual method — see [`src/partial_corr.py`](#).
+ 
+---
+ 
+## Data
+ 
+### What You Need
+ 
+| File | Source | Access |
+|---|---|---|
+| `group_results.npz` | This repository | Included — see `data/` |
+| `unrestricted_hcp_behavioral_data.csv` | [HCP ConnectomeDB](https://db.humanconnectome.org) | Free, Open Access login required |
+ 
+### group_results.npz — Contents
+ 
+```python
+import numpy as np
+npz = np.load('data/group_results.npz', allow_pickle=True)
+ 
+npz['qE_matrix']     # shape (50, 200) — q̂_E per subject per parcel
+npz['betas_matrix']  # shape (50, 200) — spectral exponent β per subject per parcel
+npz['group_qE_mean'] # shape (200,)    — group-mean q̂_E per parcel
+npz['subject_ids']   # shape (50,)     — HCP subject ID strings
+```
+ 
+**Key statistics:**
+ 
+| Array | Min | Mean | Max | Std |
+|---|---|---|---|---|
+| `qE_matrix` | 0.100 | 0.362 | 0.988 | 0.148 |
+| `betas_matrix` | −0.266 | 0.721 | 1.975 | 0.305 |
