@@ -355,3 +355,16 @@ If you use this code or data in your work, please cite:
 ```
  
 ---
+## License
+ 
+This project is released under the **MIT License** — see [`LICENSE`](LICENSE) for details.
+ 
+Human Connectome Project data are subject to the [HCP Open Access Data Use Terms](https://www.humanconnectome.org/study/hcp-young-adult/document/wu-minn-hcp-consortium-open-access-data-use-terms). Users must obtain their own access and comply with HCP data sharing policies.
+ 
+---
+ 
+<p align="center">
+  Made by <a href="https://github.com/MahiKhan5360">Saiful</a> &nbsp;·&nbsp;
+  Islamic University, Kushtia, Bangladesh &nbsp;·&nbsp;
+  Bio-Imaging Research Lab
+</p>
